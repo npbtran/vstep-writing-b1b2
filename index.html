@@ -2,210 +2,287 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>VSTEP Writing Lab – Luyện viết VSTEP B1–B2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Khóa luyện viết VSTEP B1–B2 theo gói online và dạy kèm 1-1, nhóm 1-5 cùng TS. Nguyễn Phương Bảo Trân, chuyên gia chấm thi VSTEP.">
+<title>VSTEP Writing Lab – Luyện viết VSTEP B1–B2 cùng chuyên gia chấm thi</title>
+<meta name="description" content="Luyện viết VSTEP B1–B2 cùng TS. Nguyễn Phương Bảo Trân, chuyên gia chấm thi VSTEP. Gói học online có chấm chữa, kèm 1-1 và nhóm nhỏ tối đa 5 học viên.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#1B2A41;--red:#B3361F;--paper:#F7F5EF;--line:#E2DDD0;--muted:#4A5568;--soft:#EFEBE0;--tint:#FBEDEA}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#F7F5EF}
-a{color:#1B2A41}a:hover{color:#B3361F}
-summary{cursor:pointer}
-input,select{font:inherit}
-@media (max-width:640px){h1{font-size:38px!important}h2{font-size:30px!important}}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px}
+a{color:var(--ink)}a:hover{color:var(--red)}
+h1,h2{font-family:Lora,serif;line-height:1.2;margin:0}
+h1{font-size:52px}h2{font-size:38px;margin-bottom:12px}h3{margin:0;font-size:21px;line-height:1.3}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:80px 0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.lead{color:var(--muted);max-width:720px;margin-bottom:36px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,280px)),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.btn{display:inline-block;text-decoration:none;padding:14px 24px;border-radius:8px;font-weight:600;text-align:center;border:1.5px solid var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn:hover{opacity:.9}
+.btn.dark:hover,.btn.red:hover{color:#fff}
+ul.tick{list-style:none;padding:0;margin:0}
+ul.tick li{padding-left:28px;position:relative;margin:8px 0}
+ul.tick li:before{content:"";position:absolute;left:4px;top:7px;width:12px;height:7px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+.dark-sec{background:var(--ink);color:var(--paper)}.dark-sec .lead,.dark-sec .muted{color:#C9D1DD}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px}
+.price{font-size:34px;font-weight:700;line-height:1.1}
+.old{font-size:14px;color:#6B7280}
+.price-card{display:flex;flex-direction:column;gap:14px}
+.price-card ul{flex-grow:1}
+.feat{background:var(--ink);color:var(--paper);border-color:var(--ink)}.feat .old,.feat .muted{color:#C9D1DD}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:14px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{margin-top:10px;color:var(--muted)}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select{font:inherit;padding:12px;border:1px solid #C9C2B0;border-radius:8px;background:#fff}
+.stat b{display:block;font-size:30px;line-height:1.2}
+.stat{border-top:1px solid #D5CFC0;padding-top:12px;color:var(--muted);font-size:15px}
+.stat b{color:var(--ink)}
+@media (max-width:640px){h1{font-size:36px}h2{font-size:29px}.sec{padding:56px 0}}
 </style>
 </head>
 <body>
-<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1B2A41; background: #F7F5EF; line-height: 1.6; font-size: 16px">
 
-<header style="border-bottom: 1px solid #E2DDD0; background: #F7F5EF">
-<nav style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px">
-<span style="width: 36px; height: 36px; border-radius: 8px; background: #1B2A41; color: #F7F5EF; display: flex; align-items: center; justify-content: center; font-family: Lora, serif; font-size: 20px">V</span>
-VSTEP Writing Lab</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<a href="#exam" style="text-decoration: none">Bài thi</a>
-<a href="#packages" style="text-decoration: none">Gói khóa học</a>
-<a href="#tutoring" style="text-decoration: none">Dạy kèm</a>
-<a href="#teacher" style="text-decoration: none">Giảng viên</a>
-<a href="#faq" style="text-decoration: none">Hỏi đáp</a>
-<a href="#register" style="text-decoration: none; background: #B3361F; color: #FFFFFF; padding: 10px 18px; border-radius: 8px; font-weight: 600">Đăng ký học thử</a>
+<div style="background:var(--red);color:#fff;text-align:center;font-size:14px;padding:10px 16px">
+<b>Ưu đãi khai giảng đến 31/12/2026:</b> giá ưu đãi cho mọi gói · đăng ký nhóm từ 2 người giảm thêm 10% · <a href="#register" style="color:#fff;font-weight:600">Chấm thử miễn phí 1 bài viết</a>
+</div>
+
+<header style="border-bottom:1px solid var(--line)">
+<nav class="wrap" style="padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="#top" style="text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px"><span style="width:36px;height:36px;border-radius:8px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:Lora,serif;font-size:20px">V</span>VSTEP Writing Lab</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:15px;font-weight:500">
+<a href="#who" style="text-decoration:none">Dành cho ai</a>
+<a href="#examiner" style="text-decoration:none">Giám khảo chấm gì</a>
+<a href="#pricing" style="text-decoration:none">Học phí</a>
+<a href="#schedule" style="text-decoration:none">Lịch khai giảng</a>
+<a href="#teacher" style="text-decoration:none">Giảng viên</a>
+<a href="#register" class="btn red" style="padding:10px 18px">Đăng ký</a>
 </div>
 </nav>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 520px; min-width: 0">
-<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B3361F">Luyện viết VSTEP · Trình độ B1–B2</p>
-<h1 style="margin: 0 0 20px; font-family: Lora, serif; font-size: 54px; line-height: 1.15; font-weight: 700">Viết đúng yêu cầu đề, đủ ý, đạt <span style="font-style: italic; color: #B3361F">B1–B2</span> VSTEP.</h1>
-<p style="margin: 0 0 32px; font-size: 18px; color: #3F4B5E; max-width: 560px">Lộ trình bám sát tiêu chí chấm VSTEP. Mỗi bài viết của bạn được chữa chi tiết, có nhận xét theo từng tiêu chí và hướng sửa cụ thể — do Tiến sĩ Ngôn ngữ học, chuyên gia chấm thi VSTEP, trực tiếp hướng dẫn.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#packages" style="text-decoration: none; background: #1B2A41; color: #FFFFFF; padding: 14px 24px; border-radius: 8px; font-weight: 600">Xem gói khóa học</a>
-<a href="#tutoring" style="text-decoration: none; border: 1.5px solid #1B2A41; padding: 13px 24px; border-radius: 8px; font-weight: 600">Học kèm 1-1 hoặc nhóm 1-5</a>
+<section id="top" class="wrap" style="padding-top:64px;padding-bottom:72px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 520px;min-width:0">
+<p class="eyebrow">Luyện viết VSTEP · Bậc 3 (B1) và Bậc 4 (B2)</p>
+<h1 style="margin-bottom:20px">Học viết VSTEP với người <span style="font-style:italic;color:var(--red)">trực tiếp chấm</span> bài thi.</h1>
+<p style="font-size:18px;color:#3F4B5E;max-width:580px;margin-bottom:28px">TS. Nguyễn Phương Bảo Trân, chuyên gia chấm thi VSTEP, chỉ cho bạn giám khảo tìm gì trong một bài viết đạt B1, B2, rồi chữa từng bài của bạn theo đúng 4 tiêu chí chấm. Giải thích bằng tiếng Việt, học online, có lớp nhóm nhỏ và kèm 1-1.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+<a href="#pricing" class="btn dark">Xem học phí</a>
+<a href="#register" class="btn">Chấm thử miễn phí 1 bài</a>
 </div>
-<p style="margin: 24px 0 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #1B2A41"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3361F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Học với chuyên gia chấm thi VSTEP — biết rõ giám khảo tìm gì trong bài viết.</p>
-</div>
-<div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E2DDD0; border-radius: 14px; padding: 28px; box-shadow: 0 12px 32px rgba(27,42,65,0.08)">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 13px; color: #5A6577">
-<span style="font-weight: 600">Bài chữa mẫu · Task 1 – Thư phàn nàn</span><span>118 từ</span>
-</div>
-<p style="margin: 0 0 12px; font-size: 16px; line-height: 1.9">Dear Sir or Madam,<br>
-<span style="text-decoration: line-through; text-decoration-color: #B3361F; color: #7A8291">I write this letter for complain about</span> <span style="color: #B3361F; font-family: Lora, serif; font-style: italic; font-weight: 600">I am writing to complain about</span> the laptop I bought <span style="text-decoration: line-through; text-decoration-color: #B3361F; color: #7A8291">in last week</span> <span style="color: #B3361F; font-family: Lora, serif; font-style: italic; font-weight: 600">last week</span>.</p>
-<p style="margin: 0 0 20px; padding: 12px 14px; background: #FBEDEA; border-radius: 8px; font-size: 14px; color: #7A2414">Mở thư: dùng cấu trúc cố định <b>I am writing to + V</b>. Bỏ “in” trước <i>last week</i>.</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px">
-<div style="padding: 10px 12px; border: 1px solid #E2DDD0; border-radius: 8px">Hoàn thành nhiệm vụ <b style="float: right">[ĐIỂM]</b></div>
-<div style="padding: 10px 12px; border: 1px solid #E2DDD0; border-radius: 8px">Tổ chức bài <b style="float: right">[ĐIỂM]</b></div>
-<div style="padding: 10px 12px; border: 1px solid #E2DDD0; border-radius: 8px">Từ vựng <b style="float: right">[ĐIỂM]</b></div>
-<div style="padding: 10px 12px; border: 1px solid #E2DDD0; border-radius: 8px">Ngữ pháp <b style="float: right">[ĐIỂM]</b></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;font-weight:500">
+<span>✓ Chuyên gia chấm thi VSTEP</span><span>✓ Tiến sĩ Ngôn ngữ học (Bỉ)</span><span>✓ Nhóm tối đa 5 học viên</span>
 </div>
 </div>
-</section>
-
-<section id="exam" style="background: #1B2A41; color: #F7F5EF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
-<h2 style="margin: 0 0 12px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">Bài thi VSTEP Writing gồm 2 phần trong 60 phút</h2>
-<p style="margin: 0 0 40px; color: #C9D1DD; max-width: 720px">Khóa học luyện cả hai phần, tập trung vào Task 2 vì phần này chiếm trọng số điểm lớn hơn.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<div style="border: 1px solid #3A4A63; border-radius: 12px; padding: 28px">
-<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #F2A493">TASK 1 · 20 phút</p>
-<h3 style="margin: 0 0 10px; font-size: 22px">Viết thư (khoảng 120 từ)</h3>
-<p style="margin: 0; color: #C9D1DD">Thư thân mật hoặc trang trọng: hỏi thông tin, phàn nàn, xin lỗi, mời, cảm ơn, khuyên bảo… Học cách đáp đủ các ý đề yêu cầu và giữ đúng giọng văn.</p>
-</div>
-<div style="border: 1px solid #3A4A63; border-radius: 12px; padding: 28px">
-<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #F2A493">TASK 2 · 40 phút</p>
-<h3 style="margin: 0 0 10px; font-size: 22px">Viết bài luận (khoảng 250 từ)</h3>
-<p style="margin: 0; color: #C9D1DD">Nêu quan điểm, thảo luận hai mặt, nguyên nhân – giải pháp, lợi – hại. Học cách lập dàn ý, phát triển luận điểm và dẫn chứng.</p>
-</div>
+<div class="card" style="flex:1 1 400px;min-width:0;box-shadow:0 12px 32px rgba(27,42,65,.08)">
+<div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:13px;color:#5A6577"><b>Bài chữa mẫu · Task 1 – Thư phàn nàn</b><span>118 từ</span></div>
+<p style="line-height:1.9;margin-bottom:12px">Dear Sir or Madam,<br>
+<s style="color:#7A8291;text-decoration-color:var(--red)">I write this letter for complain about</s> <i style="color:var(--red);font-family:Lora,serif;font-weight:600">I am writing to complain about</i> the laptop I bought <s style="color:#7A8291;text-decoration-color:var(--red)">in last week</s> <i style="color:var(--red);font-family:Lora,serif;font-weight:600">last week</i>. It <s style="color:#7A8291;text-decoration-color:var(--red)">don't work</s> <i style="color:var(--red);font-family:Lora,serif;font-weight:600">does not work</i> properly.</p>
+<p style="background:var(--tint);border-radius:8px;padding:12px 14px;font-size:14px;color:#7A2414;margin-bottom:16px"><b>Nhận xét của giám khảo:</b> Mở thư đúng chức năng nhưng cần cấu trúc <b>I am writing to + V</b>. Lỗi hòa hợp chủ – vị lặp lại 3 lần, cần ôn trước bài sau. Thiếu ý thứ 3 đề yêu cầu (đề xuất cách giải quyết).</p>
+<div class="grid" style="--min:150px;gap:10px;font-size:14px">
+<div style="border:1px solid var(--line);border-radius:8px;padding:10px 12px">Hoàn thành nhiệm vụ</div>
+<div style="border:1px solid var(--line);border-radius:8px;padding:10px 12px">Tổ chức bài</div>
+<div style="border:1px solid var(--line);border-radius:8px;padding:10px 12px">Từ vựng</div>
+<div style="border:1px solid var(--line);border-radius:8px;padding:10px 12px">Ngữ pháp</div>
 </div>
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 40px">
-<h2 style="margin: 0 0 32px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">Lộ trình 4 chặng</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="border-top: 3px solid #1B2A41; padding-top: 16px"><p style="margin: 0 0 6px; font-family: Lora, serif; font-size: 28px; color: #B3361F">01</p><h3 style="margin: 0 0 8px; font-size: 19px">Nền tảng câu &amp; đoạn</h3><p style="margin: 0; color: #4A5568">Câu ghép, câu phức, từ nối, viết đoạn có câu chủ đề.</p></div>
-<div style="border-top: 3px solid #1B2A41; padding-top: 16px"><p style="margin: 0 0 6px; font-family: Lora, serif; font-size: 28px; color: #B3361F">02</p><h3 style="margin: 0 0 8px; font-size: 19px">Task 1 – Viết thư</h3><p style="margin: 0; color: #4A5568">Bố cục thư, giọng trang trọng – thân mật, mẫu câu theo chức năng.</p></div>
-<div style="border-top: 3px solid #1B2A41; padding-top: 16px"><p style="margin: 0 0 6px; font-family: Lora, serif; font-size: 28px; color: #B3361F">03</p><h3 style="margin: 0 0 8px; font-size: 19px">Task 2 – Bài luận</h3><p style="margin: 0; color: #4A5568">Phân tích đề, dàn ý 4 đoạn, phát triển luận điểm theo từng dạng đề.</p></div>
-<div style="border-top: 3px solid #1B2A41; padding-top: 16px"><p style="margin: 0 0 6px; font-family: Lora, serif; font-size: 28px; color: #B3361F">04</p><h3 style="margin: 0 0 8px; font-size: 19px">Luyện đề &amp; thi thử</h3><p style="margin: 0; color: #4A5568">Viết bấm giờ 60 phút, chấm theo tiêu chí, sửa lỗi lặp lại.</p></div>
+<section id="who" class="sec" style="background:#fff;border-top:1px solid var(--line)">
+<div class="wrap">
+<p class="eyebrow">Dành cho ai</p>
+<h2>Bạn cần B1 hay B2?</h2>
+<p class="lead">Kỹ năng Viết thường là phần kéo điểm VSTEP xuống. Chọn đúng mục tiêu để học đúng thứ mình cần.</p>
+<div class="grid" style="--min:340px">
+<div class="card" style="background:var(--paper)">
+<p class="eyebrow">Bậc 3 · Khung 6 bậc</p>
+<h3 style="font-size:26px;margin-bottom:12px">Mục tiêu VSTEP B1</h3>
+<ul class="tick"><li>Sinh viên cần chuẩn đầu ra để xét tốt nghiệp</li><li>Thi tuyển công chức, viên chức</li><li>Dự tuyển cao học</li><li>Mất gốc ngữ pháp, chưa biết viết thư và bài luận</li></ul>
 </div>
-</section>
-
-<section id="packages" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 80px">
-<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B3361F">Học online theo gói</p>
-<h2 style="margin: 0 0 32px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">Chọn gói phù hợp với thời gian của bạn</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
-<div style="background: #FFFFFF; border: 1px solid #E2DDD0; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-size: 22px">Tự học</h3>
-<p style="margin: 0; color: #4A5568">Dành cho người chủ động, muốn học theo tốc độ riêng.</p>
-<p style="margin: 0; font-size: 32px; font-weight: 700">[GIÁ] <span style="font-size: 15px; font-weight: 500; color: #5A6577">/ [THỜI HẠN]</span></p>
-<ul style="margin: 0; padding-left: 20px; color: #2D3748; flex-grow: 1"><li>Video bài giảng theo 4 chặng</li><li>Bài mẫu có phân tích</li><li>Bài tập và đáp án</li><li>Bộ đề luyện tập</li></ul>
-<a href="#register" style="text-decoration: none; text-align: center; border: 1.5px solid #1B2A41; padding: 13px; border-radius: 8px; font-weight: 600">Chọn gói Tự học</a>
-</div>
-<div style="background: #1B2A41; color: #F7F5EF; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-size: 22px">Có chấm chữa</h3><span style="background: #B3361F; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 20px">Khuyên chọn</span></div>
-<p style="margin: 0; color: #C9D1DD">Toàn bộ gói Tự học, cộng phản hồi trực tiếp trên bài viết.</p>
-<p style="margin: 0; font-size: 32px; font-weight: 700">[GIÁ] <span style="font-size: 15px; font-weight: 500; color: #C9D1DD">/ [THỜI HẠN]</span></p>
-<ul style="margin: 0; padding-left: 20px; flex-grow: 1"><li>Mọi nội dung gói Tự học</li><li>Chấm chữa [SỐ] bài Task 1 + Task 2</li><li>Nhận xét theo 4 tiêu chí VSTEP</li><li>Trả bài trong [SỐ] ngày làm việc</li></ul>
-<a href="#register" style="text-decoration: none; text-align: center; background: #B3361F; color: #FFFFFF; padding: 14px; border-radius: 8px; font-weight: 600">Chọn gói Chấm chữa</a>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E2DDD0; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<h3 style="margin: 0; font-size: 22px">Cấp tốc trước kỳ thi</h3>
-<p style="margin: 0; color: #4A5568">Cho người sắp thi, cần luyện đề dày trong thời gian ngắn.</p>
-<p style="margin: 0; font-size: 32px; font-weight: 700">[GIÁ] <span style="font-size: 15px; font-weight: 500; color: #5A6577">/ [SỐ] tuần</span></p>
-<ul style="margin: 0; padding-left: 20px; color: #2D3748; flex-grow: 1"><li>Bộ đề thi thử bấm giờ</li><li>Chấm chữa [SỐ] bài thi thử</li><li>Danh sách lỗi cá nhân cần sửa</li><li>Mẹo phân bổ thời gian 60 phút</li></ul>
-<a href="#register" style="text-decoration: none; text-align: center; border: 1.5px solid #1B2A41; padding: 13px; border-radius: 8px; font-weight: 600">Chọn gói Cấp tốc</a>
-</div>
-</div>
-</section>
-
-<section id="tutoring" style="background: #EFEBE0">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
-<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B3361F">Dạy kèm trực tuyến</p>
-<h2 style="margin: 0 0 12px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">Học kèm 1-1 hoặc theo nhóm nhỏ 1-5</h2>
-<p style="margin: 0 0 36px; color: #4A5568; max-width: 720px">Buổi học trực tuyến [THỜI LƯỢNG] phút. Học viên làm bài kiểm tra đầu vào để xếp lộ trình và nhóm cùng trình độ.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-<div style="background: #FFFFFF; border-radius: 14px; padding: 32px">
-<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B3361F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
-<h3 style="margin: 0; font-size: 24px">Kèm 1-1</h3></div>
-<p style="margin: 0 0 16px; font-size: 28px; font-weight: 700">[HỌC PHÍ] <span style="font-size: 15px; font-weight: 500; color: #5A6577">/ buổi</span></p>
-<ul style="margin: 0 0 24px; padding-left: 20px; color: #2D3748"><li>Lộ trình riêng theo mục tiêu B1 hoặc B2</li><li>Chữa bài trực tiếp ngay trong buổi học</li><li>Chọn lịch học linh hoạt</li><li>Phù hợp người cần lên điểm nhanh</li></ul>
-<a href="#register" style="display: inline-block; text-decoration: none; background: #1B2A41; color: #FFFFFF; padding: 13px 22px; border-radius: 8px; font-weight: 600">Đặt lịch học 1-1</a>
-</div>
-<div style="background: #FFFFFF; border-radius: 14px; padding: 32px">
-<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B3361F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"></path><path d="M16 14.5c3 0 6 1.5 6 4.5"></path></svg>
-<h3 style="margin: 0; font-size: 24px">Nhóm 1-5</h3></div>
-<p style="margin: 0 0 16px; font-size: 28px; font-weight: 700">[HỌC PHÍ] <span style="font-size: 15px; font-weight: 500; color: #5A6577">/ học viên / buổi</span></p>
-<ul style="margin: 0 0 24px; padding-left: 20px; color: #2D3748"><li>Tối đa 5 học viên cùng trình độ</li><li>Học từ bài của bạn cùng nhóm</li><li>Lịch cố định [SỐ] buổi/tuần</li><li>Học phí tiết kiệm hơn học 1-1</li></ul>
-<a href="#register" style="display: inline-block; text-decoration: none; background: #1B2A41; color: #FFFFFF; padding: 13px 22px; border-radius: 8px; font-weight: 600">Đăng ký vào nhóm</a>
+<div class="card" style="background:var(--paper)">
+<p class="eyebrow">Bậc 4 · Khung 6 bậc</p>
+<h3 style="font-size:26px;margin-bottom:12px">Mục tiêu VSTEP B2</h3>
+<ul class="tick"><li>Học viên cao học, nghiên cứu sinh cần chuẩn ngoại ngữ</li><li>Giáo viên, giảng viên, viên chức cần nâng hạng</li><li>Đã có B1, cần viết bài luận có lập luận chặt hơn</li><li>Cần từ vựng và cấu trúc câu đa dạng hơn để lên điểm</li></ul>
 </div>
 </div>
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 40px">
-<h2 style="margin: 0 0 32px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">Đăng ký trong 4 bước</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border: 1px solid #E2DDD0; border-radius: 12px; padding: 22px"><p style="margin: 0 0 6px; font-weight: 700; color: #B3361F">Bước 1</p><p style="margin: 0">Chọn gói học hoặc hình thức học kèm</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E2DDD0; border-radius: 12px; padding: 22px"><p style="margin: 0 0 6px; font-weight: 700; color: #B3361F">Bước 2</p><p style="margin: 0">Chuyển khoản theo thông tin được gửi qua email</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E2DDD0; border-radius: 12px; padding: 22px"><p style="margin: 0 0 6px; font-weight: 700; color: #B3361F">Bước 3</p><p style="margin: 0">Nhận mã kích hoạt hoặc lịch học qua email</p></div>
-<div style="background: #FFFFFF; border: 1px solid #E2DDD0; border-radius: 12px; padding: 22px"><p style="margin: 0 0 6px; font-weight: 700; color: #B3361F">Bước 4</p><p style="margin: 0">Làm bài đầu vào và bắt đầu học</p></div>
+<section id="examiner" class="sec dark-sec">
+<div class="wrap">
+<p class="eyebrow" style="color:#F2A493">Góc nhìn của giám khảo</p>
+<h2>Bài thi Viết: 2 phần, 60 phút, 4 tiêu chí chấm</h2>
+<p class="lead">Task 2 chiếm trọng số điểm lớn hơn Task 1. Biết giám khảo chấm theo tiêu chí nào là cách nhanh nhất để không mất điểm oan.</p>
+<div class="grid" style="--min:300px;margin-bottom:48px">
+<div style="border:1px solid #3A4A63;border-radius:12px;padding:28px"><p style="color:#F2A493;font-weight:600;font-size:14px;margin-bottom:6px">TASK 1 · 20 phút · khoảng 120 từ</p><h3 style="margin-bottom:8px">Viết thư</h3><p class="muted">Thư trang trọng hoặc thân mật: hỏi thông tin, phàn nàn, xin lỗi, mời, cảm ơn, khuyên bảo, xin việc.</p></div>
+<div style="border:1px solid #3A4A63;border-radius:12px;padding:28px"><p style="color:#F2A493;font-weight:600;font-size:14px;margin-bottom:6px">TASK 2 · 40 phút · khoảng 250 từ</p><h3 style="margin-bottom:8px">Viết bài luận</h3><p class="muted">Nêu quan điểm, thảo luận hai mặt, lợi – hại, nguyên nhân – giải pháp, vấn đề – giải pháp.</p></div>
 </div>
-</section>
-
-<section id="teacher" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 0 1 320px; aspect-ratio: 4 / 5; background: #E2DDD0; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #5A6577; font-size: 15px">[ẢNH CHÂN DUNG]</div>
-<div style="flex: 1 1 480px; min-width: 0">
-<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B3361F">Giảng viên</p>
-<h2 style="margin: 0 0 12px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">TS. Nguyễn Phương Bảo Trân</h2>
-<p style="margin: 0 0 16px"><span style="display: inline-block; background: #B3361F; color: #FFFFFF; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 20px">Chuyên gia chấm thi VSTEP</span></p>
-<p style="margin: 0 0 20px; font-size: 17px; color: #3F4B5E">Tiến sĩ Ngôn ngữ học (Bỉ), chuyên gia chấm thi VSTEP, giảng viên đại học trực tiếp dạy các học phần Viết, Ngữ pháp ứng dụng và Viết khoa học. Nghiên cứu về viết học thuật, ngữ liệu học và giảng dạy tiếng Anh.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px">
-<div style="border-top: 1px solid #D5CFC0; padding-top: 12px"><p style="margin: 0; font-size: 26px; font-weight: 700">10+</p><p style="margin: 0; color: #4A5568; font-size: 15px">bài báo Scopus / WoS</p></div>
-<div style="border-top: 1px solid #D5CFC0; padding-top: 12px"><p style="margin: 0; font-size: 26px; font-weight: 700">[SỐ]</p><p style="margin: 0; color: #4A5568; font-size: 15px">năm dạy viết tiếng Anh</p></div>
-<div style="border-top: 1px solid #D5CFC0; padding-top: 12px"><p style="margin: 0; font-size: 26px; font-weight: 700">[SỐ]</p><p style="margin: 0; color: #4A5568; font-size: 15px">học viên đã hướng dẫn</p></div>
+<h3 style="font-size:24px;margin-bottom:20px">5 lỗi khiến bài viết mất điểm nhiều nhất</h3>
+<div class="grid" style="--min:210px">
+<div><p style="font-family:Lora,serif;font-size:30px;color:#F2A493">01</p><b>Thiếu ý đề yêu cầu</b><p class="muted" style="font-size:15px">Đề thư thường có 3 ý; bỏ sót một ý là mất điểm Hoàn thành nhiệm vụ.</p></div>
+<div><p style="font-family:Lora,serif;font-size:30px;color:#F2A493">02</p><b>Sai giọng văn</b><p class="muted" style="font-size:15px">Viết thư cho người lạ bằng giọng thân mật, hoặc ngược lại.</p></div>
+<div><p style="font-family:Lora,serif;font-size:30px;color:#F2A493">03</p><b>Luận điểm không phát triển</b><p class="muted" style="font-size:15px">Nêu ý rồi bỏ đó, không giải thích hay đưa ví dụ.</p></div>
+<div><p style="font-family:Lora,serif;font-size:30px;color:#F2A493">04</p><b>Học thuộc câu mẫu</b><p class="muted" style="font-size:15px">Câu mẫu không khớp đề làm bài lạc ý và thiếu tự nhiên.</p></div>
+<div><p style="font-family:Lora,serif;font-size:30px;color:#F2A493">05</p><b>Thiếu số từ, hết giờ</b><p class="muted" style="font-size:15px">Không phân bổ thời gian, Task 2 bị viết dở dang.</p></div>
 </div>
 </div>
 </section>
 
-<section id="faq" style="background: #FFFFFF; border-top: 1px solid #E2DDD0">
-<div style="max-width: 860px; margin: 0 auto; padding: 80px 24px">
-<h2 style="margin: 0 0 28px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">Câu hỏi thường gặp</h2>
-<details style="border-bottom: 1px solid #E2DDD0; padding: 18px 0"><summary style="font-weight: 600; font-size: 17px">Tôi đang ở A2, có học được không?</summary><p style="margin: 12px 0 0; color: #4A5568">Bạn làm bài kiểm tra đầu vào; nếu chưa đủ nền, chặng 01 sẽ giúp bạn củng cố câu và đoạn trước khi vào Task 1, Task 2.</p></details>
-<details style="border-bottom: 1px solid #E2DDD0; padding: 18px 0"><summary style="font-weight: 600; font-size: 17px">Nên chọn gói online hay học kèm?</summary><p style="margin: 12px 0 0; color: #4A5568">Gói online hợp với người tự giác, cần học linh hoạt. Học kèm 1-1 hoặc nhóm hợp với người cần người theo sát và chữa bài ngay trong buổi.</p></details>
-<details style="border-bottom: 1px solid #E2DDD0; padding: 18px 0"><summary style="font-weight: 600; font-size: 17px">Bài viết được chấm chữa như thế nào?</summary><p style="margin: 12px 0 0; color: #4A5568">Bài được chấm bởi chuyên gia chấm thi VSTEP: sửa trực tiếp, có nhận xét theo 4 tiêu chí: hoàn thành nhiệm vụ, tổ chức bài, từ vựng và ngữ pháp, kèm gợi ý cách viết lại.</p></details>
-<details style="border-bottom: 1px solid #E2DDD0; padding: 18px 0"><summary style="font-weight: 600; font-size: 17px">Thanh toán và nhận mã kích hoạt ra sao?</summary><p style="margin: 12px 0 0; color: #4A5568">Bạn chuyển khoản theo hướng dẫn trong email. Sau khi xác nhận, mã kích hoạt hoặc lịch học được gửi về email trong [THỜI GIAN].</p></details>
+<section class="sec">
+<div class="wrap">
+<p class="eyebrow">Lộ trình</p>
+<h2>4 chặng từ câu đúng đến bài đạt chuẩn</h2>
+<p class="lead">Mỗi chặng kết thúc bằng một bài viết của chính bạn, được chấm và chữa theo tiêu chí VSTEP.</p>
+<div class="grid" style="--min:240px">
+<div class="card"><p style="font-family:Lora,serif;font-size:28px;color:var(--red)">01</p><h3 style="margin-bottom:8px">Câu và đoạn</h3><p style="color:var(--muted)">Câu ghép, câu phức, từ nối, các lỗi ngữ pháp người Việt hay mắc, viết đoạn có câu chủ đề.</p></div>
+<div class="card"><p style="font-family:Lora,serif;font-size:28px;color:var(--red)">02</p><h3 style="margin-bottom:8px">Task 1 – Viết thư</h3><p style="color:var(--muted)">7 dạng thư thường gặp, bố cục, giọng văn, mẫu câu theo chức năng giao tiếp.</p></div>
+<div class="card"><p style="font-family:Lora,serif;font-size:28px;color:var(--red)">03</p><h3 style="margin-bottom:8px">Task 2 – Bài luận</h3><p style="color:var(--muted)">5 dạng đề, phân tích đề, dàn ý 4 đoạn, phát triển luận điểm có giải thích và ví dụ.</p></div>
+<div class="card"><p style="font-family:Lora,serif;font-size:28px;color:var(--red)">04</p><h3 style="margin-bottom:8px">Thi thử có chấm</h3><p style="color:var(--muted)">Viết bấm giờ 60 phút, chấm như bài thi thật, lập bảng lỗi cá nhân để sửa trước ngày thi.</p></div>
+</div>
 </div>
 </section>
 
-<section id="register" style="background: #1B2A41; color: #F7F5EF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 380px; min-width: 0">
-<h2 style="margin: 0 0 16px; font-family: Lora, serif; font-size: 38px; line-height: 1.2">Nhận tư vấn và bài kiểm tra đầu vào</h2>
-<p style="margin: 0 0 20px; color: #C9D1DD">Để lại thông tin, bạn sẽ nhận email hướng dẫn chọn gói phù hợp với trình độ và ngày thi.</p>
-<p style="margin: 0; color: #C9D1DD">Liên hệ: <a href="mailto:anita.baotran@gmail.com" style="color: #F2A493">anita.baotran@gmail.com</a></p>
+<section id="pricing" class="sec" style="background:var(--soft)">
+<div class="wrap">
+<p class="eyebrow">Học phí · Gói học online</p>
+<h2>Tự học có lộ trình, bài viết có người chấm</h2>
+<p class="lead">Áp dụng cho cả mục tiêu B1 và B2. Giá ưu đãi khai giảng áp dụng khi chuyển khoản trước 31/12/2026.</p>
+<div class="grid" style="--min:300px;align-items:stretch">
+<div class="card price-card">
+<h3>Tự học</h3><p style="color:var(--muted)">Cho người chủ động, học theo tốc độ riêng.</p>
+<div><p class="price">590.000đ</p><p class="old">Từ 01/01/2027: 790.000đ · truy cập 4 tháng</p></div>
+<ul class="tick"><li>Video bài giảng ngắn theo 4 chặng, giải thích bằng tiếng Việt</li><li>Bài mẫu B1, B2 có phân tích của giám khảo</li><li>Bài tập có đáp án ngay</li><li>Bộ đề luyện Task 1 và Task 2</li></ul>
+<a href="#register" class="btn" data-pick="Gói Tự học">Chọn gói Tự học</a>
 </div>
-<form id="regForm" style="flex: 1 1 440px; min-width: 0; background: #F7F5EF; color: #1B2A41; border-radius: 14px; padding: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: span 2">Họ và tên<input type="text" name="fullname" required placeholder="Nguyễn Văn A" style="padding: 12px; border: 1px solid #C9C2B0; border-radius: 8px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: span 2">Email<input type="email" name="email" required placeholder="ban@email.com" style="padding: 12px; border: 1px solid #C9C2B0; border-radius: 8px; background: #FFFFFF"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Mục tiêu<select name="goal" style="padding: 12px; border: 1px solid #C9C2B0; border-radius: 8px; background: #FFFFFF"><option>B1</option><option>B2</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Hình thức<select name="mode" style="padding: 12px; border: 1px solid #C9C2B0; border-radius: 8px; background: #FFFFFF"><option>Gói Tự học</option><option>Gói Chấm chữa</option><option>Gói Cấp tốc</option><option>Kèm 1-1</option><option>Nhóm 1-5</option></select></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: span 2">Ngày thi dự kiến<input type="date" name="examdate" style="padding: 12px; border: 1px solid #C9C2B0; border-radius: 8px; background: #FFFFFF"></label>
-<button type="submit" style="grid-column: span 2; padding: 14px; border: 0; border-radius: 8px; background: #B3361F; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Gửi đăng ký</button>
+<div class="card price-card feat">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>Có chấm chữa</h3><span class="badge">Phổ biến nhất</span></div><p class="muted">Gói Tự học, cộng bài viết được chuyên gia chấm thi chữa trực tiếp.</p>
+<div><p class="price">1.190.000đ</p><p class="old">Từ 01/01/2027: 1.490.000đ · truy cập 4 tháng</p></div>
+<ul class="tick"><li>Toàn bộ gói Tự học</li><li>Chấm chữa 10 bài (5 Task 1 + 5 Task 2)</li><li>Nhận xét theo 4 tiêu chí, kèm gợi ý viết lại</li><li>Trả bài trong 3 ngày làm việc</li><li>1 buổi gặp 1-1 trực tuyến 30 phút</li></ul>
+<a href="#register" class="btn red" data-pick="Gói Có chấm chữa">Chọn gói Có chấm chữa</a>
+</div>
+<div class="card price-card">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>Cấp tốc 3 tuần</h3><span class="badge" style="background:var(--ink)">Sắp thi</span></div><p style="color:var(--muted)">Cho người còn dưới 1 tháng đến ngày thi.</p>
+<div><p class="price">1.490.000đ</p><p class="old">Từ 01/01/2027: 1.890.000đ</p></div>
+<ul class="tick"><li>6 buổi nhóm trực tuyến, 90 phút mỗi buổi</li><li>6 đề thi thử bấm giờ, chấm và chữa đầy đủ</li><li>Bảng lỗi cá nhân cần sửa trước ngày thi</li><li>Hỏi đáp qua email đến ngày thi</li></ul>
+<a href="#register" class="btn" data-pick="Gói Cấp tốc 3 tuần">Chọn gói Cấp tốc</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tutoring" class="sec">
+<div class="wrap">
+<p class="eyebrow">Học phí · Dạy kèm trực tuyến</p>
+<h2>Kèm 1-1 hoặc nhóm nhỏ 1-5</h2>
+<p class="lead">Học qua Google Meet. Trước khi học, bạn viết 1 bài đầu vào để giảng viên xếp lộ trình và xếp nhóm cùng trình độ.</p>
+<div class="grid" style="--min:340px">
+<div class="card price-card">
+<h3 style="font-size:24px">Kèm 1-1</h3><p style="color:var(--muted)">Lộ trình riêng, tiến bộ nhanh nhất.</p>
+<div><p class="price">400.000đ <span style="font-size:16px;font-weight:500;color:#5A6577">/ buổi 60 phút</span></p><p class="old">Gói 10 buổi: 3.600.000đ (tiết kiệm 400.000đ)</p></div>
+<ul class="tick"><li>Chữa bài ngay trong buổi học</li><li>Bài về nhà sau mỗi buổi đều được chấm</li><li>Chọn lịch học linh hoạt, kể cả cuối tuần</li><li>Phù hợp người cần lên điểm gấp hoặc đã thi trượt</li></ul>
+<a href="#register" class="btn dark" data-pick="Kèm 1-1">Đặt lịch kèm 1-1</a>
+</div>
+<div class="card price-card">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:24px">Nhóm nhỏ 1-5</h3><span class="badge">Tiết kiệm</span></div><p style="color:var(--muted)">1 giảng viên, tối đa 5 học viên cùng mục tiêu.</p>
+<div><p class="price">1.800.000đ <span style="font-size:16px;font-weight:500;color:#5A6577">/ học viên / khóa</span></p><p class="old">12 buổi × 90 phút · nhóm từ 2 người đăng ký cùng: 1.620.000đ/người</p></div>
+<ul class="tick"><li>Mỗi học viên được chấm chữa bài sau mỗi buổi</li><li>Học từ lỗi và bài hay của các bạn cùng nhóm</li><li>Lịch cố định 2 buổi mỗi tuần</li><li>Ghi hình buổi học để xem lại khi vắng</li></ul>
+<a href="#register" class="btn dark" data-pick="Nhóm nhỏ 1-5">Đăng ký vào nhóm</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="schedule" class="sec" style="padding-top:0">
+<div class="wrap">
+<h2 style="font-size:30px">Lịch khai giảng nhóm nhỏ</h2>
+<p class="lead" style="margin-bottom:20px">Mỗi nhóm nhận tối đa 5 học viên. Nhóm đủ chỗ sẽ mở nhóm tiếp theo.</p>
+<div class="tbl"><table>
+<tr><th>Nhóm</th><th>Mục tiêu</th><th>Khai giảng</th><th>Lịch học</th><th>Học phí</th><th></th></tr>
+<tr><td><b>W-B1-01</b></td><td>B1</td><td>05/01/2027</td><td>Tối Thứ 3 &amp; Thứ 5, 19:30–21:00</td><td>1.800.000đ</td><td><a href="#register" data-pick="Nhóm nhỏ 1-5" style="color:var(--red);font-weight:600">Giữ chỗ</a></td></tr>
+<tr><td><b>W-B2-01</b></td><td>B2</td><td>09/01/2027</td><td>Sáng Thứ 7 &amp; Chủ nhật, 8:30–10:00</td><td>1.800.000đ</td><td><a href="#register" data-pick="Nhóm nhỏ 1-5" style="color:var(--red);font-weight:600">Giữ chỗ</a></td></tr>
+</table></div>
+</div>
+</section>
+
+<section id="teacher" class="sec" style="background:#fff;border-top:1px solid var(--line)">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<div style="flex:0 1 320px;aspect-ratio:4/5;background:var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#5A6577">[ẢNH CHÂN DUNG]</div>
+<div style="flex:1 1 480px;min-width:0">
+<p class="eyebrow">Giảng viên</p>
+<h2>TS. Nguyễn Phương Bảo Trân</h2>
+<p style="margin-bottom:16px"><span class="badge" style="font-size:14px;padding:6px 14px">Chuyên gia chấm thi VSTEP</span></p>
+<p style="font-size:17px;color:#3F4B5E;margin-bottom:16px">Tiến sĩ Ngôn ngữ học (Bỉ, 2023). Giảng viên đại học trực tiếp dạy các học phần Viết, Ngữ pháp ứng dụng và Viết khoa học bằng tiếng Anh, hướng dẫn học viên cao học. Là chuyên gia chấm thi VSTEP, cô biết rõ một bài viết đạt B1, B2 cần có gì và học viên thường mất điểm ở đâu.</p>
+<p style="color:var(--muted);margin-bottom:24px">Nghiên cứu về viết học thuật, ngôn ngữ học ngữ liệu và cách người học dùng ngôn ngữ để lập luận. Tham gia nhóm xây dựng đề xuất dự án Erasmus+ cùng Helsinki University Language Centre (Phần Lan) về chương trình viết học thuật. Tài liệu khóa học do cô tự biên soạn từ kinh nghiệm giảng dạy và chấm thi.</p>
+<div class="grid" style="--min:150px;gap:16px;margin-bottom:24px">
+<div class="stat"><b>&gt;10</b>bài báo Scopus và Web of Science</div>
+<div class="stat"><b>&gt;5</b>luận văn thạc sĩ hướng dẫn bảo vệ thành công</div>
+<div class="stat"><b>&gt;2</b>đề tài cấp cơ sở (chủ nhiệm)</div>
+<div class="stat"><b>1</b>đề tài cấp Bộ (thành viên)</div>
+</div>
+<p style="font-size:15px"><a href="https://scholar.google.com/citations?user=AkP25gYAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · Khóa học khác: <a href="https://npbtran.github.io/from-lab-to-paper/" target="_blank" rel="noopener">From Lab to Paper – Viết khoa học bằng tiếng Anh</a></p>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0;background:#fff">
+<div class="wrap">
+<div class="card" style="background:var(--paper);text-align:center;padding:40px">
+<h3 style="font-size:24px;margin-bottom:8px">Học viên nói gì</h3>
+<p style="color:var(--muted)">Phần này sẽ đăng ý kiến và kết quả thi của học viên sau đợt học đầu tiên, khi có sự đồng ý của họ.</p>
+</div>
+</div>
+</section>
+
+<section id="faq" class="sec">
+<div class="wrap" style="max-width:860px">
+<h2 style="margin-bottom:24px">Câu hỏi thường gặp</h2>
+<details><summary>Tôi mất gốc ngữ pháp, có theo kịp không?</summary><p>Có. Chặng 01 dành riêng cho câu và đoạn. Bài viết đầu vào giúp giảng viên biết bạn cần ôn gì trước khi vào Task 1, Task 2.</p></details>
+<details><summary>Chấm thử miễn phí 1 bài là thế nào?</summary><p>Bạn điền form bên dưới, nhận một đề Task 1 qua email, viết và gửi lại. Bài được chấm theo 4 tiêu chí VSTEP và nhận xét ngắn, để bạn biết mình đang ở đâu trước khi chọn gói.</p></details>
+<details><summary>Nên chọn gói online, nhóm nhỏ hay kèm 1-1?</summary><p>Gói online hợp với người bận, tự giác. Nhóm nhỏ hợp với người cần lịch học cố định và chi phí vừa phải. Kèm 1-1 hợp với người cần lên điểm gấp hoặc đã thi chưa đạt.</p></details>
+<details><summary>Bài viết được chấm chữa như thế nào?</summary><p>Bài được chuyên gia chấm thi VSTEP sửa trực tiếp trên bài, có nhận xét theo 4 tiêu chí: hoàn thành nhiệm vụ, tổ chức bài, từ vựng và ngữ pháp, kèm gợi ý cách viết lại.</p></details>
+<details><summary>Khóa học có dạy cả Nghe, Nói, Đọc không?</summary><p>Không. Khóa học tập trung riêng kỹ năng Viết để bạn đầu tư đúng vào phần khó lên điểm nhất.</p></details>
+<details><summary>Thanh toán và vào học ra sao?</summary><p>Bạn đăng ký qua form, nhận email hướng dẫn chuyển khoản. Sau khi xác nhận, mã kích hoạt khóa online hoặc lịch học nhóm, 1-1 được gửi về email trong 24 giờ.</p></details>
+</div>
+</section>
+
+<section id="register" class="dark-sec">
+<div class="wrap sec" style="display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 380px;min-width:0">
+<h2>Đăng ký học hoặc chấm thử miễn phí</h2>
+<p class="muted" style="margin-bottom:20px">Để lại thông tin, bạn sẽ nhận email hướng dẫn chuyển khoản và vào học, hoặc đề Task 1 để chấm thử.</p>
+<ul class="tick muted"><li>Giá ưu đãi khai giảng đến 31/12/2026</li><li>Nhóm từ 2 người đăng ký cùng giảm thêm 10%</li><li>Phản hồi trong 24 giờ</li></ul>
+<p class="muted" style="margin-top:20px">Liên hệ: <a href="mailto:anita.baotran@gmail.com" style="color:#F2A493">anita.baotran@gmail.com</a></p>
+</div>
+<form id="regForm" style="flex:1 1 440px;min-width:0;background:var(--paper);color:var(--ink);border-radius:14px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label style="grid-column:span 2">Họ và tên<input type="text" name="fullname" required placeholder="Nguyễn Văn A"></label>
+<label style="grid-column:span 2">Email<input type="email" name="email" required placeholder="ban@email.com"></label>
+<label>Mục tiêu<select name="goal"><option>B1</option><option>B2</option></select></label>
+<label>Bạn muốn<select name="mode" id="modeSel"><option>Chấm thử miễn phí 1 bài</option><option>Gói Tự học</option><option>Gói Có chấm chữa</option><option>Gói Cấp tốc 3 tuần</option><option>Kèm 1-1</option><option>Nhóm nhỏ 1-5</option></select></label>
+<label style="grid-column:span 2">Ngày thi dự kiến<input type="date" name="examdate"></label>
+<button type="submit" class="btn red" style="grid-column:span 2;font:inherit;font-weight:600;cursor:pointer">Gửi đăng ký</button>
 </form>
 </div>
-<p style="margin: 0; padding: 20px 24px; text-align: center; font-size: 14px; color: #9AA6B8; border-top: 1px solid #2E3D55">© 2026 VSTEP Writing Lab · TS. Nguyễn Phương Bảo Trân</p>
+<p style="padding:20px 24px;text-align:center;font-size:14px;color:#9AA6B8;border-top:1px solid #2E3D55">© 2026 VSTEP Writing Lab · TS. Nguyễn Phương Bảo Trân. Tài liệu khóa học thuộc bản quyền tác giả.</p>
 </section>
 
-</div>
 <script>
+document.querySelectorAll('[data-pick]').forEach(function (a) {
+  a.addEventListener('click', function () { document.getElementById('modeSel').value = a.dataset.pick; });
+});
 document.getElementById('regForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target;
-  var body = 'Họ tên: ' + f.fullname.value + '\nEmail: ' + f.email.value + '\nMục tiêu: ' + f.goal.value + '\nHình thức: ' + f.mode.value + '\nNgày thi dự kiến: ' + (f.examdate.value || 'chưa rõ');
-  location.href = 'mailto:anita.baotran@gmail.com?subject=' + encodeURIComponent('Đăng ký VSTEP Writing – ' + f.mode.value) + '&body=' + encodeURIComponent(body);
+  var body = 'Họ tên: ' + f.fullname.value + '\nEmail: ' + f.email.value + '\nMục tiêu: ' + f.goal.value + '\nĐăng ký: ' + f.mode.value + '\nNgày thi dự kiến: ' + (f.examdate.value || 'chưa rõ');
+  location.href = 'mailto:anita.baotran@gmail.com?subject=' + encodeURIComponent('VSTEP Writing – ' + f.mode.value) + '&body=' + encodeURIComponent(body);
 });
 </script>
 </body>
