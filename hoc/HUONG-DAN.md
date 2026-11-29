@@ -16,7 +16,9 @@ hoc/css/app.css                Giao diện
 hoc/js/config.js               ← CHỈ SỬA TỆP NÀY (địa chỉ + khoá Supabase)
 hoc/js/*.js                    Mã nguồn
 hoc/supabase/01_schema.sql     Tạo bảng, phân quyền, mã tham gia theo gói
+hoc/supabase/01b_grants.sql    Cấp quyền gọi hàm (chạy ngay sau 01_schema.sql)
 hoc/supabase/03_teacher_code.sql  Tạo mã đăng ký tài khoản giáo viên
+hoc/tools/seed-lib.js          Bộ sinh 25 bài khởi đầu từ dữ liệu FL012H (chỉ có mã)
 02_seed.sql (tệp riêng, KHÔNG đưa lên GitHub)  25 bài học khởi đầu
 ```
 
@@ -31,6 +33,7 @@ hoc/supabase/03_teacher_code.sql  Tạo mã đăng ký tài khoản giáo viên
 
 Trong Supabase → **SQL Editor** → **New query**, lần lượt dán toàn bộ nội dung và bấm **Run**:
 1. `supabase/01_schema.sql` (tạo bảng và phân quyền).
+   Sau đó chạy tiếp `supabase/01b_grants.sql` (cấp quyền gọi hàm).
 2. `02_seed.sql` (25 bài học khởi đầu, đã ở trạng thái "Đang hiện"). Tệp này lớn, dán hết rồi Run một lần. Chạy lại nhiều lần cũng không sao: bài trùng mã sẽ được cập nhật.
 
 ## Bước 3 — Kết nối trang học với Supabase
