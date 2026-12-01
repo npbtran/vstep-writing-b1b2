@@ -2,7 +2,7 @@
    Để trống thì học viên được mời gửi đăng ký qua Gmail (thư soạn sẵn). */
 var REG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxxzo9rRH-OT2_PIkuVL-c6XWDStyJl-XuMOWltC9N7r1jTfIqaIj9Z6RLfND2Un4fJ/exec';
 var TEACHER_EMAIL = 'npbtran@ctu.edu.vn';
-var TRIAL_PROMPT = '<p><b>Đề Task 1 (khoảng 120 từ, 20 phút)</b></p><p style="font-style:italic">Your English-speaking friend, Alex, is going to visit your city for a week next month and has asked you for some advice. Write a letter to Alex. In your letter:<br>• suggest where Alex should stay<br>• recommend some places to visit and food to try<br>• tell Alex what to bring for the weather at that time of year</p><p style="font-size:14px;color:#4A5568">Bắt đầu bằng <i>Dear Alex,</i> và không cần ghi địa chỉ.</p>';
+function writeHref(d){ return 'cham-thu.html?n=' + encodeURIComponent(d.fullname) + '&e=' + encodeURIComponent(d.email) + '&g=' + encodeURIComponent(d.goal); }
 
 document.querySelectorAll('[data-pick]').forEach(function (a) {
   a.addEventListener('click', function () { document.getElementById('modeSel').value = a.dataset.pick; });
@@ -40,8 +40,11 @@ function showDone(d, sent){
        + '<p style="font-size:14px;color:#4A5568;margin-bottom:14px">Không dùng Gmail? Bấm <b>Sao chép thông tin</b> rồi gửi tới <b>' + TEACHER_EMAIL + '</b> từ hộp thư của bạn, hoặc <a href="' + mailtoHref(d) + '">mở ứng dụng email trên máy</a>.</p>';
   }
   if (trial) {
-    h += '<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px">' + TRIAL_PROMPT + '</div>'
-       + '<p style="font-size:15px">Viết xong, bạn <b>trả lời email xác nhận</b> (hoặc gửi tới ' + TEACHER_EMAIL + ') và dán bài viết vào thư. Bài được chấm theo 4 tiêu chí VSTEP và gửi lại trong 3 ngày làm việc.</p>';
+    h += '<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px">'
+       + '<p style="margin-bottom:8px"><b>Bài chấm thử:</b> 1 bài Task 1 (viết thư, khoảng 120 từ), viết trong <b>20 phút</b> ngay trên trang, như phòng thi. Đề chỉ hiện khi bạn bấm Bắt đầu.</p>'
+       + '<p style="margin-bottom:12px;font-size:14px;color:#7A2414">Không dùng từ điển, công cụ dịch hay AI: cô cần đúng bài của bạn mới chỉ ra được bạn đang mất điểm ở đâu.</p>'
+       + '<a class="btn red" href="' + writeHref(d) + '">Vào trang viết bài</a></div>'
+       + '<p style="font-size:15px">Chưa rảnh viết ngay? Link vào trang viết bài cũng có trong email gửi bạn. Bài được chấm theo 4 tiêu chí VSTEP và gửi nhận xét trong 3 ngày làm việc.</p>';
   } else {
     h += '<p style="font-size:15px"><b>Các bước tiếp theo:</b> (1) chuyển khoản theo hướng dẫn trong email; (2) cô xác nhận và gửi '
        + (/Kèm|Nhóm|Cấp tốc/.test(d.mode) ? 'lịch học và link Zoom' : 'mã kích hoạt để vào học tại mục <a href="hoc/">Vào học</a>')
