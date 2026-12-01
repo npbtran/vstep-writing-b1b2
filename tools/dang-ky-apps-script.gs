@@ -9,16 +9,16 @@
  * 4. Chọn hàm guiThu → Chạy → cấp quyền (gửi thư thử về chính cô).
  * 5. Triển khai → Tùy chọn triển khai mới → Ứng dụng web
  *    (Thực thi với tư cách: Tôi · Người có quyền truy cập: Bất kỳ ai) → Triển khai.
- * 6. Chép URL ứng dụng web (đuôi /exec), dán vào REG_ENDPOINT trong index.html.
+ * 6. Chép URL ứng dụng web (đuôi /exec), dán vào REG_ENDPOINT trong dang-ky.js và cham-thu.html.
  */
 
 var CONFIG = {
-  TEACHER_EMAIL: 'anita.baotran@gmail.com',
+  TEACHER_EMAIL: 'npbtran@ctu.edu.vn',
   SENDER_NAME: 'VSTEP Writing Lab – TS. Nguyễn Phương Bảo Trân',
-  // Cô tự điền 3 dòng này:
-  BANK_NAME: 'ĐIỀN TÊN NGÂN HÀNG',
+  // Số tài khoản: điền trực tiếp trong Apps Script, không lưu lên GitHub
+  BANK_NAME: 'OCB',
   BANK_ACCOUNT: 'ĐIỀN SỐ TÀI KHOẢN',
-  BANK_HOLDER: 'ĐIỀN TÊN CHỦ TÀI KHOẢN',
+  BANK_HOLDER: 'Nguyễn Phương Bảo Trân',
   OFFER_END: new Date('2026-12-31T23:59:59+07:00'),
   SITE: 'https://npbtran.github.io/vstep-writing-b1b2/',
   SHEET_NAME: 'Đăng ký'
@@ -44,6 +44,7 @@ var TRIAL_PROMPT_HTML =
 function doPost(e) {
   var p = (e && e.parameter) || {};
   if (p.website) return json_({ ok: true }); // máy spam
+  if (p.type === 'baiviet') return nhanBai_(p);
   var email = String(p.email || '').trim();
   var name = String(p.fullname || '').trim().slice(0, 100);
   var mode = String(p.mode || '').trim();
@@ -104,9 +105,11 @@ function studentBody_(name, email, goal, mode, exam) {
     '<li>Ngày thi dự kiến: ' + esc_(exam || 'chưa rõ') + '</li></ul>';
 
   if (mode.indexOf('Chấm thử') === 0) {
-    h += '<p>Đây là đề để cô chấm thử miễn phí:</p>' + TRIAL_PROMPT_HTML +
-      '<p><b>Cách nộp bài:</b> viết trong 20 phút, không dùng từ điển hay công cụ dịch, rồi <b>trả lời thư này</b> và dán bài viết vào nội dung thư. ' +
-      'Cô sẽ chấm theo 4 tiêu chí VSTEP (Hoàn thành nhiệm vụ, Tổ chức bài, Từ vựng, Ngữ pháp) và gửi nhận xét trong 3 ngày làm việc.</p>';
+    var link = CONFIG.SITE + 'cham-thu.html?n=' + encodeURIComponent(name) + '&e=' + encodeURIComponent(email) + '&g=' + encodeURIComponent(goal);
+    h += '<p><b>Bài chấm thử:</b> 1 bài Task 1 (viết thư, khoảng 120 từ), viết trong <b>20 phút</b> ngay trên trang, như phòng thi. Đề chỉ hiện khi bạn bấm Bắt đầu, và đồng hồ không dừng khi đã bắt đầu.</p>' +
+      '<p><a href="' + link + '" style="display:inline-block;background:#B3361F;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px">Vào trang viết bài</a></p>' +
+      '<p style="color:#7A2414">Bạn không dùng từ điển, công cụ dịch hay AI nhé. Bài viết bằng AI sẽ bị nhận ra và không còn giá trị chẩn đoán: cô cần đúng bài của bạn mới chỉ ra được bạn đang mất điểm ở đâu.</p>' +
+      '<p>Cô sẽ chấm theo 4 tiêu chí VSTEP (Hoàn thành nhiệm vụ, Tổ chức bài, Từ vựng, Ngữ pháp) và gửi nhận xét trong 3 ngày làm việc sau khi nhận bài.</p>';
   } else {
     var pr = PRICES[mode] || ['', ''];
     var price = new Date() <= CONFIG.OFFER_END ? pr[0] : pr[1];
@@ -156,4 +159,38 @@ function json_(o) {
 function guiThu() {
   doPost({ parameter: { fullname: 'Học viên thử', email: CONFIG.TEACHER_EMAIL, goal: 'B1', mode: 'Gói Có chấm chữa', examdate: '' } });
   doPost({ parameter: { fullname: 'Học viên thử', email: CONFIG.TEACHER_EMAIL, goal: 'B2', mode: 'Chấm thử miễn phí 1 bài', examdate: '' } });
+}
+
+/** Nhận bài viết chấm thử từ trang cham-thu.html */
+function nhanBai_(p) {
+  var email = String(p.email || '').trim();
+  var name = String(p.fullname || '').trim().slice(0, 100);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name) return json_({ ok: false, error: 'invalid' });
+  var essay = String(p.essay || '').slice(0, 8000);
+  var words = Number(p.words) || 0, mins = Math.round((Number(p.secs) || 0) / 6) / 10;
+  var paste = Number(p.paste) || 0, big = Number(p.bigInserts) || 0, leaves = Number(p.tabLeaves) || 0;
+  var flags = [];
+  if (paste) flags.push('cố dán ' + paste + ' lần');
+  if (big) flags.push('chèn khối chữ lớn ' + big + ' lần');
+  if (leaves > 2) flags.push('rời trang ' + leaves + ' lần');
+  if (words >= 100 && mins < 6) flags.push('viết rất nhanh');
+  var check = flags.length ? 'Cần xem lại: ' + flags.join(', ') : 'Bình thường';
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName('Bài chấm thử');
+    if (!sh) { sh = ss.insertSheet('Bài chấm thử'); sh.appendRow(['Thời gian nộp', 'Họ tên', 'Email', 'Mục tiêu', 'Đề', 'Số từ', 'Thời gian viết (phút)', 'Lần cố dán', 'Lần rời trang', 'Kiểm tra nhanh', 'Bài viết', 'Đã chấm']); sh.setFrozenRows(1); sh.getRange('1:1').setFontWeight('bold'); }
+    sh.appendRow([new Date(), name, email, String(p.goal || ''), String(p.prompt || ''), words, mins, paste, leaves, check, essay, '']);
+  } finally { lock.releaseLock(); }
+  MailApp.sendEmail({ to: CONFIG.TEACHER_EMAIL, replyTo: email, name: 'VSTEP Writing Lab – Thông báo',
+    subject: '[Bài chấm thử] ' + name + ' – ' + words + ' từ',
+    htmlBody: '<p><b>' + esc_(name) + '</b> (' + esc_(email) + ', mục tiêu ' + esc_(p.goal || '') + ') vừa nộp bài chấm thử, đề ' + esc_(p.prompt || '') + '.</p>' +
+      '<p>Số từ: ' + words + ' · Thời gian viết: ' + mins + ' phút · <b>' + esc_(check) + '</b></p>' +
+      '<div style="white-space:pre-wrap;border:1px solid #E2DDD0;border-radius:8px;padding:14px;background:#F7F5EF;font-family:Georgia,serif">' + esc_(essay) + '</div>' +
+      '<p>Bấm Trả lời để gửi nhận xét thẳng cho học viên.</p>' });
+  MailApp.sendEmail({ to: email, replyTo: CONFIG.TEACHER_EMAIL, name: CONFIG.SENDER_NAME,
+    subject: 'VSTEP Writing Lab – Cô đã nhận bài chấm thử của bạn',
+    htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1B2A41"><p>Chào ' + esc_(name) + ',</p>' +
+      '<p>Cô đã nhận bài viết của bạn (' + words + ' từ, viết trong ' + mins + ' phút). Nhận xét theo 4 tiêu chí VSTEP sẽ được gửi về email này trong 3 ngày làm việc.</p>' +
+      '<p>Thân mến,<br>TS. Nguyễn Phương Bảo Trân<br>Chuyên gia chấm thi VSTEP · VSTEP Writing Lab</p></div>' });
+  return json_({ ok: true });
 }
