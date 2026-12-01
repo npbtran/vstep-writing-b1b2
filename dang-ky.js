@@ -1,5 +1,5 @@
 /* Địa chỉ Web App của Google Apps Script (xem tools/dang-ky-apps-script.gs).
-   Để trống thì form tạm dùng cách cũ: mở ứng dụng email của học viên. */
+   Để trống thì học viên được mời gửi đăng ký qua Gmail (thư soạn sẵn). */
 var REG_ENDPOINT = '';
 var TEACHER_EMAIL = 'anita.baotran@gmail.com';
 var TRIAL_PROMPT = '<p><b>Đề Task 1 (khoảng 120 từ, 20 phút)</b></p><p style="font-style:italic">Your English-speaking friend, Alex, is going to visit your city for a week next month and has asked you for some advice. Write a letter to Alex. In your letter:<br>• suggest where Alex should stay<br>• recommend some places to visit and food to try<br>• tell Alex what to bring for the weather at that time of year</p><p style="font-size:14px;color:#4A5568">Bắt đầu bằng <i>Dear Alex,</i> và không cần ghi địa chỉ.</p>';
@@ -10,20 +10,34 @@ document.querySelectorAll('[data-pick]').forEach(function (a) {
 
 function esc(t){ return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 
+function regText(d){
+  return 'Họ tên: ' + d.fullname + '\nEmail: ' + d.email + '\nMục tiêu: ' + d.goal + '\nĐăng ký: ' + d.mode + '\nNgày thi dự kiến: ' + (d.examdate || 'chưa rõ');
+}
+function regSubject(d){ return 'VSTEP Writing – ' + d.mode; }
+function gmailHref(d){
+  return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TEACHER_EMAIL) + '&su=' + encodeURIComponent(regSubject(d)) + '&body=' + encodeURIComponent(regText(d));
+}
 function mailtoHref(d){
-  var body = 'Họ tên: ' + d.fullname + '\nEmail: ' + d.email + '\nMục tiêu: ' + d.goal + '\nĐăng ký: ' + d.mode + '\nNgày thi dự kiến: ' + (d.examdate || 'chưa rõ');
-  return 'mailto:' + TEACHER_EMAIL + '?subject=' + encodeURIComponent('VSTEP Writing – ' + d.mode) + '&body=' + encodeURIComponent(body);
+  return 'mailto:' + TEACHER_EMAIL + '?subject=' + encodeURIComponent(regSubject(d)) + '&body=' + encodeURIComponent(regText(d));
+}
+function copyReg(){
+  var t = window._regText || '';
+  var ok = function(){ var b = document.getElementById('copyBtn'); if (b) b.textContent = 'Đã sao chép ✓'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){ prompt('Sao chép nội dung này:', t); });
+  else prompt('Sao chép nội dung này:', t);
 }
 
 function showDone(d, sent){
   var trial = d.mode.indexOf('Chấm thử') === 0;
-  var h = '<h3 style="font-size:24px;margin-bottom:10px">Cảm ơn ' + esc(d.fullname) + ', cô đã nhận đăng ký!</h3>';
+  var h = '<h3 style="font-size:24px;margin-bottom:10px">Cảm ơn ' + esc(d.fullname) + (sent ? ', cô đã nhận đăng ký!' : '!') + '</h3>';
   if (sent) {
     h += '<p style="margin-bottom:14px">Email xác nhận vừa được gửi tới <b>' + esc(d.email) + '</b>. Nếu sau 5 phút chưa thấy, bạn xem thêm mục <b>Thư rác</b> hoặc <b>Quảng cáo</b>.</p>';
   } else {
-    h += '<p style="margin-bottom:14px">Bấm nút bên dưới để gửi đăng ký qua email cho giảng viên. Cô sẽ trả lời về <b>' + esc(d.email) + '</b> trong 24 giờ.</p>'
-       + '<p style="margin-bottom:16px"><a class="btn red" href="' + mailtoHref(d) + '">Gửi đăng ký qua email</a></p>'
-       + '<p style="font-size:14px;color:#4A5568;margin-bottom:14px">Hoặc gửi thư tới <b>' + TEACHER_EMAIL + '</b>.</p>';
+    window._regText = regText(d);
+    h += '<p style="margin-bottom:14px"><b>Còn 1 bước:</b> bấm nút bên dưới, Gmail sẽ mở thư đã soạn sẵn, bạn chỉ cần bấm <b>Gửi</b>. Cô sẽ trả lời về <b>' + esc(d.email) + '</b> trong 24 giờ.</p>'
+       + '<p style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn red" target="_blank" rel="noopener" href="' + gmailHref(d) + '">Mở Gmail để gửi</a>'
+       + '<button type="button" id="copyBtn" class="btn" style="font:inherit;font-weight:600;cursor:pointer;background:#fff" onclick="copyReg()">Sao chép thông tin</button></p>'
+       + '<p style="font-size:14px;color:#4A5568;margin-bottom:14px">Không dùng Gmail? Bấm <b>Sao chép thông tin</b> rồi gửi tới <b>' + TEACHER_EMAIL + '</b> từ hộp thư của bạn, hoặc <a href="' + mailtoHref(d) + '">mở ứng dụng email trên máy</a>.</p>';
   }
   if (trial) {
     h += '<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px">' + TRIAL_PROMPT + '</div>'
