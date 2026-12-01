@@ -260,22 +260,15 @@ input,select{font:inherit;padding:12px;border:1px solid #C9C2B0;border-radius:8p
 <label>Mục tiêu<select name="goal"><option>B1</option><option>B2</option></select></label>
 <label>Bạn muốn<select name="mode" id="modeSel"><option>Chấm thử miễn phí 1 bài</option><option>Gói Tự học</option><option>Gói Có chấm chữa</option><option>Gói Cấp tốc 3 tuần</option><option>Kèm 1-1</option><option>Nhóm nhỏ 1-5</option></select></label>
 <label style="grid-column:span 2">Ngày thi dự kiến<input type="date" name="examdate"></label>
-<button type="submit" class="btn red" style="grid-column:span 2;font:inherit;font-weight:600;cursor:pointer">Gửi đăng ký</button>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<button type="submit" id="regBtn" class="btn red" style="grid-column:span 2;font:inherit;font-weight:600;cursor:pointer">Gửi đăng ký</button>
+<p id="regErr" role="alert" style="grid-column:span 2;display:none;color:var(--red);font-size:14px;font-weight:600"></p>
 </form>
+<div id="regDone" role="status" aria-live="polite" style="display:none;flex:1 1 440px;min-width:0;background:var(--paper);color:var(--ink);border-radius:14px;padding:28px"></div>
 </div>
 <p style="padding:20px 24px;text-align:center;font-size:14px;color:#9AA6B8;border-top:1px solid #2E3D55">© 2026 VSTEP Writing Lab · TS. Nguyễn Phương Bảo Trân. Tài liệu khóa học thuộc bản quyền tác giả.</p>
 </section>
 
-<script>
-document.querySelectorAll('[data-pick]').forEach(function (a) {
-  a.addEventListener('click', function () { document.getElementById('modeSel').value = a.dataset.pick; });
-});
-document.getElementById('regForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
-  var body = 'Họ tên: ' + f.fullname.value + '\nEmail: ' + f.email.value + '\nMục tiêu: ' + f.goal.value + '\nĐăng ký: ' + f.mode.value + '\nNgày thi dự kiến: ' + (f.examdate.value || 'chưa rõ');
-  location.href = 'mailto:anita.baotran@gmail.com?subject=' + encodeURIComponent('VSTEP Writing – ' + f.mode.value) + '&body=' + encodeURIComponent(body);
-});
-</script>
+<script src="dang-ky.js"></script>
 </body>
 </html>
