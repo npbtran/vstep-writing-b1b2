@@ -1,7 +1,7 @@
 /* Địa chỉ Web App của Google Apps Script (xem tools/dang-ky-apps-script.gs).
    Để trống thì học viên được mời gửi đăng ký qua Gmail (thư soạn sẵn). */
-var REG_ENDPOINT = '';
-var TEACHER_EMAIL = 'anita.baotran@gmail.com';
+var REG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxxzo9rRH-OT2_PIkuVL-c6XWDStyJl-XuMOWltC9N7r1jTfIqaIj9Z6RLfND2Un4fJ/exec';
+var TEACHER_EMAIL = 'npbtran@ctu.edu.vn';
 var TRIAL_PROMPT = '<p><b>Đề Task 1 (khoảng 120 từ, 20 phút)</b></p><p style="font-style:italic">Your English-speaking friend, Alex, is going to visit your city for a week next month and has asked you for some advice. Write a letter to Alex. In your letter:<br>• suggest where Alex should stay<br>• recommend some places to visit and food to try<br>• tell Alex what to bring for the weather at that time of year</p><p style="font-size:14px;color:#4A5568">Bắt đầu bằng <i>Dear Alex,</i> và không cần ghi địa chỉ.</p>';
 
 document.querySelectorAll('[data-pick]').forEach(function (a) {
